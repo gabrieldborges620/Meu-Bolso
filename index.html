@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="Meu Bolso: painel simples para organizar receitas, despesas e metas financeiras.">
+  <title>Meu Bolso — Controle financeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" aria-label="Meu Bolso, início"><span class="brand-icon">M</span><span>meu<span class="brand-light">bolso</span></span></a>
+      <div class="workspace-label">ESPAÇO PESSOAL</div>
+      <nav class="navigation" aria-label="Navegação principal">
+        <a class="nav-link active" href="#inicio"><span class="nav-icon">◫</span> Visão geral</a>
+        <a class="nav-link" href="#transacoes"><span class="nav-icon">↕</span> Transações</a>
+        <a class="nav-link" href="#metas"><span class="nav-icon">◎</span> Metas</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span class="help-dot"></span><div><strong>Seus dados são seus</strong><p>Salvos só neste navegador.</p></div></div><div class="profile"><div class="avatar">EU</div><div><strong>Meu espaço</strong><small>Plano pessoal</small></div><span class="profile-menu">···</span></div></div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button><div class="breadcrumb">Meu espaço <span>/</span> <strong>Visão geral</strong></div><div class="topbar-actions"><span class="today-label" id="today-label"></span><label class="theme-picker" title="Personalizar cor de destaque">Destaque <input id="theme-color" type="color" value="#12a87b" aria-label="Escolher cor de destaque"></label><label class="theme-picker" title="Personalizar cor dos painéis">Painéis <input id="panel-color" type="color" value="#ffffff" aria-label="Escolher cor dos painéis"></label><label class="theme-picker" title="Personalizar o fundo da página">Fundo <input id="background-color" type="color" value="#f5f7fb" aria-label="Escolher cor do fundo"></label><label class="theme-picker" title="Personalizar a cor das letras">Letras <input id="text-color" type="color" value="#202b3c" aria-label="Escolher cor das letras"></label><button class="icon-button" id="export-button" title="Baixar transações em CSV" aria-label="Exportar CSV">⇩</button><div class="avatar small-avatar">EU</div></div></header>
+      <section class="page-heading"><div><p class="eyebrow">SEU DINHEIRO, MAIS CLARO</p><h1>Visão geral</h1><p class="subheading">Acompanhe suas finanças sem complicação.</p></div><button class="button button-primary" id="new-transaction"><span>＋</span> Nova transação</button></section>
+      <section class="month-row"><div class="month-picker"><button id="prev-month" aria-label="Mês anterior">‹</button><strong id="month-label"></strong><button id="next-month" aria-label="Próximo mês">›</button></div><span class="updated-label"><span class="live-dot"></span> Atualizado agora</span></section>
+
+      <section class="summary-grid" aria-label="Resumo do mês">
+        <article class="summary-card balance-card"><div class="card-top"><span>Saldo do mês</span><span class="card-icon balance-icon">◈</span></div><strong class="money-value" id="balance-value">R$ 0,00</strong><div class="card-foot"><span class="trend-pill" id="balance-pill">●</span><span id="balance-caption">Receitas menos despesas</span></div><div class="balance-decoration"></div></article>
+        <article class="summary-card"><div class="card-top"><span>Receitas</span><span class="card-icon income-icon">↙</span></div><strong class="money-value" id="income-value">R$ 0,00</strong><div class="card-foot"><span class="soft-label">Entradas neste mês</span></div></article>
+        <article class="summary-card"><div class="card-top"><span>Despesas</span><span class="card-icon expense-icon">↗</span></div><strong class="money-value" id="expense-value">R$ 0,00</strong><div class="card-foot"><span class="soft-label">Saídas neste mês</span></div></article>
+        <article class="summary-card"><div class="card-top"><span>Economia</span><span class="card-icon savings-icon">✳</span></div><strong class="money-value" id="savings-value">0%</strong><div class="card-foot"><span class="soft-label">Da sua receita mensal</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel spending-panel"><div class="panel-heading"><div><h2>Despesas por categoria</h2><p>Onde seu dinheiro foi neste mês</p></div><span class="panel-period">Este mês</span></div><div class="chart-area"><div class="donut-wrap"><div class="donut" id="donut-chart"><div class="donut-center"><strong id="donut-total">R$ 0</strong><span>despesas</span></div></div></div><div class="legend" id="category-legend"></div></div></article>
+        <article class="panel goals-panel" id="metas"><div class="panel-heading"><div><h2>Metas de economia</h2><p>Pequenos passos, grandes planos</p></div><button class="text-button" id="add-goal">＋ Nova meta</button></div><div class="goals-list" id="goals-list"></div></article>
+      </section>
+
+      <section class="panel transactions-panel" id="transacoes"><div class="panel-heading transaction-heading"><div><h2>Transações recentes</h2><p>Suas movimentações deste mês</p></div><div class="table-tools"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar transação" aria-label="Buscar transação"></label><select id="type-filter" aria-label="Filtrar por tipo"><option value="all">Todos os tipos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></div></div><div class="table-wrap"><table><thead><tr><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>DATA</th><th>TIPO</th><th class="align-right">VALOR</th><th></th></tr></thead><tbody id="transaction-rows"></tbody></table><div class="empty-state" id="empty-state" hidden><div class="empty-icon">↗</div><strong>Nenhuma transação por aqui</strong><p>Adicione sua primeira receita ou despesa para começar.</p><button class="button button-outline" id="empty-add">＋ Adicionar transação</button></div></div></section>
+      <footer class="footer"><span>Feito para deixar a vida financeira mais simples.</span><span>Meu Bolso <span class="footer-dot">·</span> Projeto de portfólio</span></footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="transaction-modal"><form id="transaction-form" method="dialog"><div class="modal-heading"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h2 id="modal-title">Nova transação</h2></div><button type="button" class="close-button" data-close="transaction-modal" aria-label="Fechar">×</button></div><div class="type-switch"><label><input type="radio" name="type" value="expense" checked><span>Despesa</span></label><label><input type="radio" name="type" value="income"><span>Receita</span></label></div><label class="field-label">Descrição<input name="description" required maxlength="70" placeholder="Ex.: Conta de luz"></label><div class="form-row"><label class="field-label">Valor (R$)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label><label class="field-label">Categoria<select name="category" required></select></label></div><label class="field-label">Data<input name="date" type="date" required></label><div class="form-actions"><button type="button" class="button button-ghost" data-close="transaction-modal">Cancelar</button><button class="button button-primary" type="submit">Salvar transação</button></div></form></dialog>
+  <dialog class="modal goal-modal" id="goal-modal"><form id="goal-form" method="dialog"><div class="modal-heading"><div><p class="eyebrow">PLANEJE O FUTURO</p><h2>Nova meta</h2></div><button type="button" class="close-button" data-close="goal-modal" aria-label="Fechar">×</button></div><label class="field-label">Nome da meta<input name="name" required maxlength="40" placeholder="Ex.: Viagem"></label><div class="form-row"><label class="field-label">Valor desejado (R$)<input name="target" type="number" min="1" step="0.01" required placeholder="2000"></label><label class="field-label">Já economizei (R$)<input name="saved" type="number" min="0" step="0.01" value="0" required></label></div><div class="form-actions"><button type="button" class="button button-ghost" data-close="goal-modal">Cancelar</button><button class="button button-primary" type="submit">Criar meta</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
